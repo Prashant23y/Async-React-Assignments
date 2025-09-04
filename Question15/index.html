@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Manager App</title>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function AttendanceManager() {
+            const [students, setStudents] = useState([
+                { id: 1, name: "Nishant", present: false },
+                { id: 2, name: "Raunak", present: false },
+                { id: 3, name: "Alok", present: true },
+                { id: 4, name: "Atul", present: false },
+                { id: 5, name: "Ritesh", present: true }
+            ]);
+
+            const [filter, setFilter] = useState("All");
+
+            const toggleAttendance = (id) => {
+                setStudents(
+                    students.map((student) =>
+                        student.id === id ? { ...student, present: !student.present } : student
+                    )
+                );
+            };
+
+            const filteredStudents = students.filter((student) => {
+                if (filter === "Present") return student.present;
+                if (filter === "Absent") return !student.present;
+                return true;
+            });
+
+            const presentCount = students.filter((s) => s.present).length;
+
+            return (
+                <div className="container">
+                    <h1>Attendance Manager</h1>
+                    <div>
+                        <label>Filter: </label>
+                        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+                            <option value="All">All</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+
+                    <ul>
+                        {filteredStudents.map((student) => (
+                            <li key={student.id}>
+                                <span className={student.present ? "present" : "absent"}>
+                                    {student.name} - {student.present ? "Present" : "Absent"}
+                                </span>
+                                <button onClick={() => toggleAttendance(student.id)}>Toggle</button>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <h3>Total Present: {presentCount}</h3>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<AttendanceManager />, document.getElementById("root"));
+    </script>
+</body>
+
+</html>

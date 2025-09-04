@@ -1,0 +1,24 @@
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0;
+  padding: 8px;
+  border: 1.5px solid whitesmoke;
+  border-radius: 5px;
+}
+
+.high {
+  background-color: lightpink;
+  font-weight: bold;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
